@@ -490,7 +490,7 @@ function render(){
   const s = DECK[index];
   const who = (s.type === "section" || s.noChip) ? "" : (s.who || presenterOf(index));
 
-  stage.innerHTML = `<section class="slide" role="group" aria-label="اسلاید ${index + 1} از ${DECK.length}">
+  stage.innerHTML = `<section class="slide" role="group" aria-label="${index === 0 ? "جلد ارائه" : "اسلاید " + fa(index) + " از " + fa(DECK.length - 1)}">
     <header class="s-head">
       <div class="brand">${LOGO}<span class="brand-text">${BRAND}</span></div>
       <div class="head-side">
@@ -500,7 +500,7 @@ function render(){
     </header>
     ${body(s)}
     <footer class="s-foot">
-      <span class="foot-num">${fa(index + 1)}</span>
+      <span class="foot-num">${index === 0 ? "" : fa(index)}</span>
       <span class="foot-topic">${s.topic}</span>
       <span class="foot-date">${DATE}</span>
     </footer>
@@ -510,7 +510,7 @@ function render(){
   prevBtn.disabled = index === 0;
   nextBtn.disabled = index === DECK.length - 1;
   stage.querySelector(".fs").addEventListener("click", toggleFullscreen);
-  document.title = `${s.topic} — ${fa(index + 1)}/${fa(DECK.length)}`;
+  document.title = `${s.topic} — ${index === 0 ? "جلد" : fa(index) + "/" + fa(DECK.length - 1)}`;
 }
 
 function go(step){
